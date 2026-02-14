@@ -40,6 +40,23 @@
 ## Available Stacks
 
 <details>
+  <summary><strong>Yantra</strong> - Homelab App Store</summary>
+  Yantra is a self-hosted homelab app store that turns any server into your own personal app store with 50+ pre-configured Docker containers. Apps stay isolated and never touch your filesystem.
+
+  ```yaml
+  services:
+    yantra:
+      image: yantra/optimized:latest
+      container_name: yantra
+      ports:
+        - "5252:5252"
+      volumes:
+        - /var/run/docker.sock:/var/run/docker.sock
+      restart: unless-stopped
+  ```
+</details>
+
+<details>
   <summary><strong>Home Assistant</strong> - Home Automation</summary>
   Home Assistant is an open-source home automation platform that lets you control, automate, and monitor smart devices in one centralized system.
 
